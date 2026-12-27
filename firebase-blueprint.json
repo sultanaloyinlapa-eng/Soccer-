@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe manager user profile document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "activeCareerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII storage for user email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "CareerCore": {
+      "title": "CareerCore",
+      "description": "Manager career core state saved in Firestore using native maps and lists.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "careerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clubId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "clubName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "managerName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "season": {
+          "type": "number"
+        },
+        "matchday": {
+          "type": "number"
+        },
+        "manager": {
+          "type": "object"
+        },
+        "settings": {
+          "type": "object"
+        },
+        "specialCards": {
+          "type": "array"
+        },
+        "achievements": {
+          "type": "array"
+        },
+        "challenges": {
+          "type": "array"
+        },
+        "hallOfFame": {
+          "type": "array"
+        },
+        "transferRecords": {
+          "type": "array"
+        },
+        "escrowLedger": {
+          "type": "array"
+        },
+        "incomingOffers": {
+          "type": "array"
+        },
+        "inbox": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "careerId",
+        "clubId",
+        "clubName",
+        "managerName",
+        "season",
+        "matchday",
+        "manager",
+        "settings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorldChunk": {
+      "title": "WorldChunk",
+      "description": "Native Firestore map/list chunk for clubs, fixtures, or player partitions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkType": {
+          "type": "string",
+          "enum": ["clubs", "fixtures", "players"]
+        },
+        "payload": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "chunkType", "payload", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII manager ranking entry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "managerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "clubName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "season": {
+          "type": "number"
+        },
+        "wins": {
+          "type": "number"
+        },
+        "trophies": {
+          "type": "number"
+        },
+        "reputation": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "managerName", "clubName", "season", "wins", "trophies", "reputation", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Real-time 1v1 online friend match lobby and lifecycle state.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "hostUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "hostClubId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "hostReady": { "type": "boolean" },
+        "guestUid": { "type": ["string", "null"] },
+        "guestName": { "type": ["string", "null"] },
+        "guestClubId": { "type": ["string", "null"] },
+        "guestReady": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "ready", "playing", "finished"]
+        },
+        "homeScore": { "type": "number" },
+        "awayScore": { "type": "number" },
+        "matchMinute": { "type": "number" },
+        "winnerUid": { "type": ["string", "null"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomCode",
+        "hostUid",
+        "hostName",
+        "hostClubId",
+        "hostReady",
+        "guestUid",
+        "guestName",
+        "guestClubId",
+        "guestReady",
+        "status",
+        "homeScore",
+        "awayScore",
+        "matchMinute",
+        "winnerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchRoomHostState": {
+      "title": "MatchRoomHostState",
+      "description": "Host-authoritative compact numeric state snapshot for 1v1 3D match sync.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string", "maxLength": 128 },
+        "p": { "type": "array", "items": { "type": "number" } },
+        "ball": { "type": "array", "items": { "type": "number" } },
+        "hScore": { "type": "number" },
+        "aScore": { "type": "number" },
+        "minute": { "type": "number" },
+        "hActive": { "type": "number" },
+        "aActive": { "type": "number" },
+        "seq": { "type": "number" },
+        "lastComment": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostUid", "p", "ball", "hScore", "aScore", "minute", "hActive", "aActive", "seq", "lastComment", "updatedAt"]
+    },
+    "MatchRoomGuestInput": {
+      "title": "MatchRoomGuestInput",
+      "description": "Guest player input command state for 1v1 3D match sync.",
+      "type": "object",
+      "properties": {
+        "guestUid": { "type": "string", "maxLength": 128 },
+        "inX": { "type": "number" },
+        "inZ": { "type": "number" },
+        "sprint": { "type": "boolean" },
+        "press": { "type": "boolean" },
+        "defenseSetup": { "type": "string", "enum": ["Low Block", "Balanced", "High Press"] },
+        "actionType": { "type": "string", "maxLength": 20 },
+        "actionSeq": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["guestUid", "inX", "inZ", "sprint", "press", "defenseSetup", "actionType", "actionSeq", "updatedAt"]
+    },
+    "MatchRoomChatMessage": {
+      "title": "MatchRoomChatMessage",
+      "description": "Pre-match / live lobby chat message inside a friend match room.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "text", "createdAt"]
+    },
+    "MatchRoomRoster": {
+      "title": "MatchRoomRoster",
+      "description": "Custom Career Mode squad, kit, and formation snapshot shared for an online 1v1 match.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "clubName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shortName": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "formation": { "type": "string", "maxLength": 16 },
+        "kitPrimary": { "type": "string", "maxLength": 24 },
+        "kitSecondary": { "type": "string", "maxLength": 24 },
+        "kitAccent": { "type": "string", "maxLength": 24 },
+        "players": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "clubName", "shortName", "formation", "kitPrimary", "kitSecondary", "kitAccent", "players", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user's manager profile."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document storing user email."
+    },
+    "/users/{userId}/careers/{careerId}": {
+      "schema": { "$ref": "#/entities/CareerCore" },
+      "description": "Real-time cloud-synced career core state."
+    },
+    "/users/{userId}/careers/{careerId}/worldChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/WorldChunk" },
+      "description": "Native Firestore chunks for clubs, fixtures, and players."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global manager leaderboard (public read for signed-in verified users, owner-only write)."
+    },
+    "/matchRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MatchRoom" },
+      "description": "Real-time 1v1 online friend match rooms."
+    },
+    "/matchRooms/{roomId}/live/{docId}": {
+      "schema": { "$ref": "#/entities/MatchRoomHostState" },
+      "description": "Isolated hostState / guestInput documents avoiding write contention."
+    },
+    "/matchRooms/{roomId}/chat/{msgId}": {
+      "schema": { "$ref": "#/entities/MatchRoomChatMessage" },
+      "description": "Participant-only match room chat messages."
+    },
+    "/matchRooms/{roomId}/rosters/{roleId}": {
+      "schema": { "$ref": "#/entities/MatchRoomRoster" },
+      "description": "Optional custom Career Mode XI rosters uploaded by Host and Guest."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Pitchline Director",
+  "description": "A realistic football management and 2D live match simulation game with full divisions, cup tournaments, structured transfers, stadium builder, and holographic special cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

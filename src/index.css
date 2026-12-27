@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0B0F17;
+    color: #F1F5F9;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0F17;
+}
+::-webkit-scrollbar-thumb {
+  background: #273244;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38475F;
+}
+
+/* Holographic foil shimmer for Special Player Cards */
+@keyframes foil-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Compositor-only lobby & screen transitions (transform + opacity) */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes card-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes tab-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-enter {
+  animation: hero-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-float {
+  animation: card-float 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-tab-enter {
+  animation: tab-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.holo-foil {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.14) 38%,
+    rgba(56, 189, 248, 0.18) 46%,
+    rgba(245, 158, 11, 0.18) 54%,
+    rgba(16, 185, 129, 0.14) 62%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  background-size: 250% 250%;
+  animation: foil-sweep 6s ease-in-out infinite;
+}
+
+.ace-foil {
+  background: linear-gradient(
+    125deg,
+    rgba(245, 158, 11, 0) 15%,
+    rgba(245, 158, 11, 0.22) 40%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(245, 158, 11, 0.22) 60%,
+    rgba(245, 158, 11, 0) 85%
+  );
+  background-size: 260% 260%;
+  animation: foil-sweep 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-foil,
+  .ace-foil,
+  .animate-ken-burns,
+  .animate-hero-enter,
+  .animate-card-float,
+  .animate-tab-enter {
+    animation: none;
+  }
+}
